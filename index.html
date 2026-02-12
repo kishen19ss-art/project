@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KVD Fit Diet Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="text-align: center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921226.png" alt="Logo" style="width: 80px;">
+    </div>
+
+    <h1 class="title">KVD Fit Diet Generator</h1>
+
+    <div class="card">
+        <!-- NAME INPUT -->
+        <label>Your Name</label>
+        <input type="text" id="username" placeholder="Enter your name">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="Enter your weight">
+
+        <label class="section-title">Goal</label>
+        <div class="btn-group">
+            <button class="toggle-btn active" onclick="selectGoal(this)">Fat Loss</button>
+            <button class="toggle-btn" onclick="selectGoal(this)">Recomp</button>
+            <button class="toggle-btn" onclick="selectGoal(this)">Bulk</button>
+        </div>
+
+        <label class="section-title">Food Preference</label>
+        <div class="btn-group">
+            <button class="toggle-btn" onclick="selectFood(this)">VEG</button>
+            <button class="toggle-btn active purple" onclick="selectFood(this)">EGG</button>
+            <button class="toggle-btn" onclick="selectFood(this)">NONVEG</button>
+        </div>
+
+        <button id="generateBtn" class="generate-btn" onclick="generateDiet()">Generate Diet</button>
+        <button id="newDietBtn" class="generate-btn" onclick="resetDiet()" style="display:none;">
+            🔄 Create New Diet
+        </button>
+    </div>
+
+    <!-- NAME CARD -->
+    <div id="name-card" class="name-card" style="display:none;"></div>
+
+    <div id="diet-plan" class="diet-plan"></div>
+
+    <button id="downloadBtn" class="generate-btn" onclick="downloadPDF()" style="display:none;">
+        📄 Download PDF
+    </button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
